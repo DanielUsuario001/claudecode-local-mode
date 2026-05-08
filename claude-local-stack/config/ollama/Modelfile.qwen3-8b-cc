@@ -1,0 +1,36 @@
+# Modelfile optimizado para Claude Code agentic flow
+# Base: qwen3:8b (dense 8B, soporta thinking mode nativo via /think /no_think)
+# Hardware target: 8GB VRAM + 48GB RAM
+#
+# Construir con:
+#   ollama create qwen3-8b-cc -f Modelfile.qwen3-8b-cc
+
+FROM qwen3:8b
+
+# Context window: 16384 cabe en GPU junto con el modelo (5 GB) + KV cache (~2.5 GB)
+# en 8 GB VRAM. Subir esto a 32768 fuerza offload a CPU y se vuelve 5-10x mas lento.
+# Si necesitas mas contexto puntual, edita Modelfile y reconstruye.
+PARAMETER num_ctx 16384
+
+# qwen3:8b Q4_K_M ocupa ~5.2 GB. En 8 GB VRAM cabe entero con margen
+# para KV cache. -1 = todas las capas a GPU.
+PARAMETER num_gpu -1
+
+# Threads CPU: deja 2 cores libres para el sistema en una laptop tipica.
+PARAMETER num_thread 8
+
+# Sampling para coding agentico: deterministico pero con algo de variedad.
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER top_k 20
+PARAMETER repeat_penalty 1.05
+
+# Stop tokens propios del chat template de Qwen3
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+
+# THINKING DESACTIVADO POR DEFECTO:
+#   qwen3:8b trae thinking nativo activado y eso provocaba 1-3 min por respuesta
+#   en flujo agentico de Claude Code. Lo apagamos a nivel SYSTEM.
+#   Si necesitas razonamiento puntual, dilo en el prompt: "/think antes de responder...".
+SYSTEM "/no_think"

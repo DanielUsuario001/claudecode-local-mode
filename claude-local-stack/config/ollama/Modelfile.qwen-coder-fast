@@ -1,0 +1,20 @@
+# Modelfile para tareas rapidas / "background" en Claude Code
+# Base: qwen2.5-coder:7b - cabe ENTERO en 8GB VRAM = velocidad maxima
+#
+# Construir con:
+#   ollama create qwen-coder-fast -f Modelfile.qwen-coder-fast
+
+FROM qwen2.5-coder:7b
+
+PARAMETER num_ctx 32768
+PARAMETER num_gpu 999
+PARAMETER num_thread 6
+
+PARAMETER temperature 0.1
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05
+
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+
+# keep_alive NO es PARAMETER del Modelfile (lo maneja OLLAMA_KEEP_ALIVE env var).

@@ -1,0 +1,14 @@
+FROM gpt-oss:20b
+
+# MoE 20B con ~3.6B parametros activos -> cabe bien en 8GB VRAM
+# Especializado en tool-calling y coding agentico (SWE-Bench 53%)
+PARAMETER num_ctx 24576
+PARAMETER num_gpu -1
+PARAMETER num_thread 8
+PARAMETER temperature 0.1
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER repeat_penalty 1.05
+
+# Prompt del sistema orientado a accion directa y tool-calling
+SYSTEM """You are an expert coding assistant. When asked to create, edit, or modify files, ALWAYS use the provided tools (Write, Edit, Bash, etc.) to actually perform the action. Never describe what you would do — do it directly using tool calls. Prefer concise, working code over explanations."""

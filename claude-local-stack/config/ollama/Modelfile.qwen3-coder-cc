@@ -1,0 +1,31 @@
+# Modelfile optimizado para Claude Code agentic flow
+# Base: qwen3-coder:30b (MoE 30B-A3B, ~3B params activos)
+# Hardware target: 8GB VRAM + 48GB RAM
+#
+# Construir con:
+#   ollama create qwen3-coder-cc -f Modelfile.qwen3-coder-cc
+
+FROM qwen3-coder:30b
+
+# Context window grande para que Claude Code pueda inyectar todo el repo + tools
+PARAMETER num_ctx 65536
+
+# GPU offload: capas que entran en 8GB VRAM (el resto queda en RAM)
+# qwen3-coder 30B MoE Q4_K_M cabe ~22 capas en 8GB; ajusta si cambias quant
+PARAMETER num_gpu 22
+
+# Threads CPU: deja 2 cores libres para el sistema
+PARAMETER num_thread 8
+
+# Sampling para coding agentico (deterministico pero no rigido)
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER top_k 20
+PARAMETER repeat_penalty 1.05
+
+# Stop tokens propios de Qwen3 chat template
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+
+# NOTA: keep_alive NO es un PARAMETER del Modelfile. Se controla con la
+# variable de entorno OLLAMA_KEEP_ALIVE (la setea start.ps1) o por request.

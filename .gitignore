@@ -1,0 +1,36 @@
+# Archivos generados / con secretos. NO versionar.
+# Los templates SI se versionan (config/claude/*.template) y se renderizan via sync-claude.ps1.
+
+# Configs renderadas (contienen secretos como BRAVE_API_KEY)
+.mcp.json
+.env
+.env.local
+**/.env
+**/.env.local
+
+# Claude Code: preferencias locales (MCP habilitado, etc.)
+**/.claude/settings.local.json
+
+# Memoria del hub auto-generada (solo en raiz; projects/*/CLAUDE.md SÍ se versiona)
+/CLAUDE.md
+/CLAUDE.md.bak.*
+CLAUDE.local.md
+.mcp.json.bak.*
+
+# Sub-config de Claude Code (auto-generada por sync-claude.ps1)
+.claude/settings.json
+.claude/settings.json.bak.*
+.claude/skills/
+
+# IDE / agentes locales
+.cursor/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
+node_modules/
+
+# Logs locales del stack (Ollama, CCR, etc.)
+claude-local-stack/logs/*.log
+claude-local-stack/logs/*.err.log

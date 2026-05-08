@@ -1,0 +1,36 @@
+# Memoria privada (secrets, contexto sensible) - NO commitear
+CLAUDE.local.md
+.claude/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Deps
+node_modules/
+__pycache__/
+.venv/
+venv/
+.pnp.*
+
+# Builds
+dist/
+build/
+out/
+.next/
+.turbo/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

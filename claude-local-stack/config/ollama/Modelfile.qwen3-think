@@ -1,0 +1,26 @@
+# Modelfile para tareas de "think" / razonamiento profundo
+# Base: qwen3:32b con thinking mode habilitado
+# 32B en Q4 ~20GB - usa offloading agresivo a RAM (tienes 48GB)
+#
+# Construir con:
+#   ollama create qwen3-think -f Modelfile.qwen3-think
+
+FROM qwen3:32b
+
+PARAMETER num_ctx 32768
+
+# Solo ~14 capas caben en 8GB con 32B; el resto va a RAM
+PARAMETER num_gpu 14
+
+PARAMETER num_thread 10
+
+# Thinking mode quiere algo mas de exploracion
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95
+PARAMETER top_k 40
+PARAMETER repeat_penalty 1.05
+
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+
+# keep_alive NO es PARAMETER del Modelfile (lo maneja OLLAMA_KEEP_ALIVE env var).

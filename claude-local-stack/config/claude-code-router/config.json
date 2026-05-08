@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/musistudio/claude-code-router/main/schema.json",
+  "LOG": true,
+  "LOG_LEVEL": "info",
+  "HOST": "127.0.0.1",
+  "PORT": 3456,
+  "APIKEY": "local-dev-key",
+  "API_TIMEOUT_MS": 600000,
+
+  "transformers": [
+    { "path": "./plugins/strip-thinking.js" }
+  ],
+
+  "Providers": [
+    {
+      "name": "ollama",
+      "api_base_url": "http://127.0.0.1:11434/v1/chat/completions",
+      "api_key": "ollama",
+      "models": [
+        "qwen3-8b-cc",
+        "gpt-oss-cc",
+        "qwen3:8b",
+        "gpt-oss:20b"
+      ],
+      "transformer": {
+        "use": ["openai", "stripthinking"],
+        "qwen3-8b-cc": {
+          "use": [
+            "openai",
+            "stripthinking",
+            ["maxtoken", { "max_tokens": 16384 }]
+          ]
+        },
+        "gpt-oss-cc": {
+          "use": [
+            "openai",
+            ["maxtoken", { "max_tokens": 24576 }]
+          ]
+        }
+      }
+    }
+  ],
+
+  "Router": {
+    "default":      "ollama,gpt-oss-cc",
+    "background":   "ollama,qwen3-8b-cc",
+    "think":        "ollama,gpt-oss-cc",
+    "longContext":  "ollama,gpt-oss-cc",
+    "longContextThreshold": 20000,
+    "webSearch":    "ollama,qwen3-8b-cc"
+  },
+
+  "CUSTOM_ROUTER_PATH": "",
+
+  "_comments": {
+    "default":     "gpt-oss:20b MoE — coding agentico principal. SWE-Bench 53%.",
+    "background":  "qwen3:8b rapido para tareas simples, completions, resumen.",
+    "think":       "gpt-oss:20b para razonamiento profundo y arquitectura.",
+    "longContext": "gpt-oss:20b con num_ctx=24576. Threshold 20k.",
+    "webSearch":   "qwen3:8b para busquedas, es suficiente y mas rapido."
+  }
+}

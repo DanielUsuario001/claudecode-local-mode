@@ -1,0 +1,1 @@
+console.log('stack local funcionando');

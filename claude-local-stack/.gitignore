@@ -1,0 +1,9 @@
+logs/*
+!logs/.gitkeep
+.env
+.env.local
+*.bak.*
+node_modules/
+__pycache__/
+.venv/
+.litellm_cache/
