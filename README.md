@@ -4,6 +4,14 @@
   Hub de workspace para <strong>Claude Code</strong> con <strong>modelos locales</strong> (<a href="https://ollama.com">Ollama</a>), <a href="https://www.npmjs.com/package/@musistudio/claude-code-router">claude-code-router</a> (CCR) y rutas claras para varios productos en <code>projects/</code>. Sin datos sensibles en git: plantillas + sync con <code>.env</code> local.
 </p>
 
+<br />
+
+<p align="center">
+  <img src="./assets/readme-hero.png" width="96%" alt="Claude MLocal Hub — modelos locales, Claude Code y CCR" />
+</p>
+
+<br />
+
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0A0A0A?style=for-the-badge&labelColor=1a1a2e" alt="MIT" /></a>
   <a href="https://docs.claude.com/en/docs/claude-code/overview"><img src="https://img.shields.io/badge/Claude_Code-docs-D4A574?style=for-the-badge&labelColor=1a1a2e" alt="Claude Code docs" /></a>
@@ -19,8 +27,6 @@
   <a href="#configuración">Configuración</a> ·
   <a href="#operación">Operación</a>
 </p>
-
-<p align="center"><sub>Puedes añadir un banner en <code>assets/readme-hero.png</code> y referenciarlo aquí si quieres paridad visual con otros hubs.</sub></p>
 
 ---
 
@@ -170,6 +176,9 @@ El archivo **`.env` no se versiona**. Solo **`.env.example`** define el contrato
 ├── README.md
 ├── .gitignore
 ├── .env.example              <- puntero; el .env real está en claude-local-stack/
+├── PROMPT.md                 <- prompt único para onboarding con otra IA (copiar/pegar)
+├── assets/
+│   └── readme-hero.png       <- banner referencial del README
 ├── memory/                   <- memoria global del hub (markdown numerado)
 ├── projects/                 <- productos (_template, playground, …)
 ├── arranque/                 <- notas rápidas opcionales
